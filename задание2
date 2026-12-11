@@ -1,0 +1,22 @@
+#include <iostream>
+ using namespace std;
+ bool consumeCredit(int& credit, int kWh, int tariff) {
+    int cost = kWh * tariff;
+ if (kWh > 0 && tariff >= 0 && credit >= cost) {
+        credit = credit - cost;
+        return true;
+    }
+  return false;
+}
+ int main() {
+    setlocale(LC_ALL, "Rus");
+int credit, kWh, tariff;
+    cout << "Введите текущий баланс, кВт*ч и тариф: ";
+    cin >> credit >> kWh >> tariff;
+ if (consumeCredit(credit, kWh, tariff)) {
+        cout << "Оплата прошла успешно! Остаток на счете: " << credit << endl;
+    } else {
+        cout << "Оплата не выполнена (мало средств или неверные данные). Баланс: " << credit << endl;
+    }
+ return 0;
+}
