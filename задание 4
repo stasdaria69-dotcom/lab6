@@ -1,0 +1,20 @@
+#include <iostream>
+ using namespace std;
+ int stationBill(int energy, int rate = 8, int connectionFee = 6) {
+     if (energy < 0 || rate < 0 || connectionFee < 0) {
+        return -1;
+    }
+  if (energy == 0) {
+        return 0;
+    }
+ return energy * rate + connectionFee;
+}
+ int main() {
+    setlocale(LC_ALL, "Rus");
+ int energy;
+    cout << "Введите количество энергии (кВт*ч): ";
+cin >> energy;
+ cout << "Счет по стандартному тарифу: " << stationBill(energy) << endl;
+ cout << "Счет по тарифу 10 и подключению 5: " << stationBill(energy, 10, 5) << endl;
+ return 0;
+}
