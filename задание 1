@@ -1,0 +1,24 @@
+#include <iostream>
+using namespace std;
+int chargingPrice(int kWh, int freeKWh, int tariff) {
+    if (kWh < 0 || freeKWh < 0 || tariff < 0) {
+        return -1;
+}
+ if (kWh <= freeKWh) {
+        return 0;
+    }
+ return (kWh - freeKWh) * tariff;
+}
+ int main() {
+    setlocale(LC_ALL, "Rus");
+ int kWh, freeKWh, tariff;
+    cout << "Введите потраченные кВт*ч, бесплатный лимит и тариф: ";
+cin >> kWh >> freeKWh >> tariff;
+ int price = chargingPrice(kWh, freeKWh, tariff);
+    if (price == -1) {
+        cout << "Ошибка: значения не могут быть отрицательными." << endl;
+    } else {
+        cout << "Стоимость к оплате: " << price << endl;
+    }
+ return 0;
+}
