@@ -1,0 +1,28 @@
+#include <iostream>
+ using namespace std;
+ int chargeTime(int energy, int speed) {
+    if (energy < 0 || speed <= 0) {
+        return -1;
+    }
+ if (energy == 0) {
+        return 0;
+    }
+ return (energy + speed - 1) / speed;
+}
+int chargeTime(int energy, int speed, int setupHours) {
+    if (energy < 0 || speed <= 0 || setupHours < 0) {
+        return -1;
+    }
+
+    return chargeTime(energy, speed) + setupHours;
+}
+ int main() {
+    setlocale(LC_ALL, "Rus");
+ int energy, speed, setupHours;
+    cout << "Введите энергию, скорость зарядки и время настройки: ";
+    cin >> energy >> speed >> setupHours;
+ cout << "Время зарядки (без настройки): " << chargeTime(energy, speed) << " ч." << endl;
+    cout << "Общее время (с настройкой): " << chargeTime(energy, speed, setupHours) << " ч." << endl;
+
+    return 0;
+}
